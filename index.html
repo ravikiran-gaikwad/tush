@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WedByTush | Tushar Ghule Photography — Wedding & Pre-Wedding Photographer | Pune Mumbai</title>
+    <meta name="description" content="Tushar Ghule Photography — Real, authentic, love-filled wedding and pre-wedding photography in Pune & Mumbai. Capturing your story as it unfolds.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF6F1;
+            --warm-white: #F5F0E8;
+            --chocolate: #3E2723;
+            --mocha: #5D4037;
+            --taupe: #8D7B6D;
+            --gold: #C9A96E;
+            --soft-gold: #D4B896;
+            --charcoal: #2C2C2C;
+            --overlay: rgba(62, 39, 35, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--taupe);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(250, 246, 241, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 16px 48px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            color: var(--cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav.scrolled .logo {
+            color: var(--chocolate);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cream);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--chocolate);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--cream);
+            margin: 6px 0;
+            transition: 0.3s;
+        }
+
+        nav.scrolled .mobile-menu-btn span {
+            background: var(--chocolate);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3E2723 0%, #5D4037 40%, #8D7B6D 100%);
+            z-index: -2;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="https://pixabay.com/images/download/satyamkumarpe-wedding-1983483_1920.jpg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.02)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="90" cy="90" r="0.8" fill="rgba(255,255,255,0.02)"/></svg>');
+            background-size: 200px 200px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 0 24px;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--soft-gold);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.6s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--soft-gold);
+        }
+
+        .hero-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(250, 246, 241, 0.8);
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            border: 1px solid rgba(250, 246, 241, 0.4);
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.2s forwards;
+        }
+
+        .hero-cta:hover {
+            background: var(--cream);
+            color: var(--chocolate);
+            border-color: var(--cream);
+        }
+
+        .hero-cta svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-cta:hover svg {
+            transform: translateX(4px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(250, 246, 241, 0.5);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(250,246,241,0.5), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 120px 48px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            color: var(--chocolate);
+            line-height: 1.2;
+        }
+
+        .section-title em {
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--warm-white);
+        }
+
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(10%) contrast(1.05);
+            transition: transform 0.6s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid var(--gold);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .about-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--mocha);
+            margin-bottom: 24px;
+        }
+
+        .about-content p {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            color: var(--taupe);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .about-signature {
+            margin-top: 32px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--chocolate);
+        }
+
+        /* Philosophy Strip */
+        .philosophy {
+            background: var(--chocolate);
+            padding: 100px 48px;
+            text-align: center;
+        }
+
+        .philosophy-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--cream);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .philosophy-text em {
+            color: var(--soft-gold);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: var(--cream);
+        }
+
+        .portfolio-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            cursor: pointer;
+            group: portfolio;
+        }
+
+        .portfolio-item:nth-child(2) {
+            aspect-ratio: 3/4;
+            margin-top: 40px;
+        }
+
+        .portfolio-item:nth-child(5) {
+            aspect-ratio: 1/1;
+            margin-top: -40px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(62, 39, 35, 0.7) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 4px;
+        }
+
+        .portfolio-overlay span {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--soft-gold);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--warm-white);
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--cream);
+            padding: 48px 40px;
+            text-align: center;
+            border: 1px solid rgba(141, 123, 109, 0.15);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            width: 60%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(62, 39, 35, 0.08);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            opacity: 0.7;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--chocolate);
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--taupe);
+            font-weight: 300;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--chocolate);
+            padding: 120px 48px;
+        }
+
+        .testimonials .section-title {
+            color: var(--cream);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            text-align: center;
+            display: none;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(250, 246, 241, 0.9);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-author {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--soft-gold);
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 48px;
+        }
+
+        .testimonial-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(250, 246, 241, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .testimonial-dot.active {
+            background: var(--gold);
+            transform: scale(1.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--cream);
+            padding: 120px 48px;
+        }
+
+        .contact-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--chocolate);
+            margin-bottom: 32px;
+        }
+
+        .contact-detail {
+            margin-bottom: 24px;
+        }
+
+        .contact-detail-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .contact-detail a,
+        .contact-detail span {
+            font-size: 0.95rem;
+            color: var(--mocha);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-detail a:hover {
+            color: var(--gold);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px 0;
+            border: none;
+            border-bottom: 1px solid rgba(141, 123, 109, 0.3);
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            margin-bottom: 24px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-bottom-color: var(--gold);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--taupe);
+            font-weight: 300;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: var(--chocolate);
+            color: var(--cream);
+            border: none;
+            padding: 16px 48px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--mocha);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(62, 39, 35, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--chocolate);
+            padding: 60px 48px 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 16px;
+        }
+
+        .footer-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--soft-gold);
+            margin-bottom: 32px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .social-links a {
+            color: rgba(250, 246, 241, 0.6);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(250, 246, 241, 0.1);
+            padding-top: 24px;
+            font-size: 0.7rem;
+            color: rgba(250, 246, 241, 0.4);
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .portfolio-item:nth-child(2),
+            .portfolio-item:nth-child(5) {
+                margin-top: 0;
+                aspect-ratio: 4/5;
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav {
+                padding: 20px 24px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(250, 246, 241, 0.98);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                color: var(--chocolate);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            section {
+                padding: 80px 24px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .philosophy {
+                padding: 80px 24px;
+            }
+        }
+
+        /* Intersection Observer Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">WedByTush</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Stories</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Tushar Ghule Photography</p>
+            <h1 class="hero-title">Real Moments.<br><em>Real Love.</em></h1>
+            <p class="hero-desc">Wedding & Pre-Wedding Photography in Pune & Mumbai</p>
+            <a href="#contact" class="hero-cta">
+                Begin Your Story
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80" alt="Tushar Ghule - Wedding Photographer">
+            </div>
+            <div class="about-content fade-in">
+                <span class="section-label">The Photographer</span>
+                <h3>"I don't just capture weddings.<br>I preserve the feeling of being in love."</h3>
+                <p>Hi, I'm Tushar. Based between Pune and Mumbai, I photograph weddings that feel like <em>you</em> — unscripted, unposed, and utterly unforgettable.</p>
+                <p>My approach is simple: I believe the best photographs happen when you forget I'm there. When you're laughing too hard at an inside joke, when your eyes well up during the vows, when your grandmother steals a quiet moment on the balcony — <em>that's</em> where I find the magic.</p>
+                <p>With over 5 years of experience and 200+ love stories documented, I've learned that every wedding has its own heartbeat. My job is to listen to it, and then show it back to you in images that take your breath away, decades later.</p>
+                <p class="about-signature">— Tushar Ghule</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Strip -->
+    <section class="philosophy">
+        <p class="philosophy-text">REAL <em>|</em> AUTHENTIC <em>|</em> LOVE — <em>These aren't just words on my profile. They're the lens through which I see your day.</em></p>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="section-header fade-in">
+            <span class="section-label">Selected Work</span>
+            <h2 class="section-title">Stories We've <em>Told</em></h2>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item fade-in">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt="Wedding Ceremony">
+                <div class="portfolio-overlay">
+                    <h4>The Sacred Vows</h4>
+                    <span>Pune</span>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in">
+                <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&q=80" alt="Pre Wedding">
+                <div class="portfolio-overlay">
+                    <h4>Golden Hour Love</h4>
+                    <span>Pre-Wedding</span>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in">
+                <img src="https://images.unsplash.com/photo-1583939003579-7302b8c6a5e9?w=600&q=80" alt="Couple Portrait">
+                <div class="portfolio-overlay">
+                    <h4>Quiet Moments</h4>
+                    <span>Mumbai</span>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in">
+                <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80" alt="Haldi Ceremony">
+                <div class="portfolio-overlay">
+                    <h4>Colors of Joy</h4>
+                    <span>Traditional</span>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81b6ef12d1b?w=600&q=80" alt="Beach Wedding">
+                <div class="portfolio-overlay">
+                    <h4>Beachside Forever</h4>
+                    <span>Goa</span>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" alt="Reception">
+                <div class="portfolio-overlay">
+                    <h4>First Dance</h4>
+                    <span>Reception</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header fade-in">
+            <span class="section-label">What I Offer</span>
+            <h2 class="section-title">Crafted With <em>Care</em></h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">📸</div>
+                <h3>Wedding Photography</h3>
+                <p>Full-day coverage from getting ready to the last dance. Candid moments, emotional exchanges, and the grand celebration — all woven into a visual narrative that feels like home.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🎬</div>
+                <h3>Cinematography</h3>
+                <p>Cinematic films that move like poetry. From teaser trailers to full-length feature films, your love story deserves to be told in motion, with music that makes your heart skip.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">💍</div>
+                <h3>Pre-Wedding Shoots</h3>
+                <p>Before the big day, let's create something timeless. Whether it's the streets of Pune, the Marine Drive skyline, or a hidden beach — your pre-wedding shoot is where comfort meets creativity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header fade-in">
+            <span class="section-label">Kind Words</span>
+            <h2 class="section-title">Love <em>Notes</em></h2>
+        </div>
+        <div class="testimonial-slider">
+            <div class="testimonial-slide active">
+                <p class="testimonial-text">"Tushar didn't just photograph our wedding — he became part of our family for those three days. Every time we look at our album, we don't just see pictures. We feel the chaos, the laughter, the love all over again."</p>
+                <span class="testimonial-author">— Priya & Rahul, Pune</span>
+            </div>
+            <div class="testimonial-slide">
+                <p class="testimonial-text">"We were awkward in front of cameras. Tushar made us forget they existed. Our pre-wedding shoot in Lonavala felt like a date, and our wedding photos? Pure magic. He has this gift of seeing beauty in the ordinary."</p>
+                <span class="testimonial-author">— Sneha & Aditya, Mumbai</span>
+            </div>
+            <div class="testimonial-slide">
+                <p class="testimonial-text">"The way he captured my grandmother's tears during the bidaai — I can't look at that photo without crying. Tushar understands that weddings aren't about perfection. They're about people. And he photographs people like no one else."</p>
+                <span class="testimonial-author">— Ananya & Vikram, Pune</span>
+            </div>
+            <div class="testimonial-nav">
+                <button class="testimonial-dot active" data-slide="0" aria-label="Slide 1"></button>
+                <button class="testimonial-dot" data-slide="1" aria-label="Slide 2"></button>
+                <button class="testimonial-dot" data-slide="2" aria-label="Slide 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header fade-in">
+            <span class="section-label">Let's Connect</span>
+            <h2 class="section-title">Start Your <em>Story</em></h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <h3>I'd love to hear about your wedding.</h3>
+                <div class="contact-detail">
+                    <span class="contact-detail-label">Email</span>
+                    <a href="mailto:hello@wedbytush.in">hello@wedbytush.in</a>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-label">Phone</span>
+                    <a href="tel:+919730915387">+91 97309 15387</a>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-label">Based In</span>
+                    <span>Pune & Mumbai, India</span>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-label">Availability</span>
+                    <span>Now booking 2026 & 2027 weddings</span>
+                </div>
+            </div>
+            <form class="contact-form fade-in" onsubmit="event.preventDefault(); alert('Thank you for reaching out! I will get back to you within 24 hours.');">
+                <input type="text" placeholder="Your Names" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="date" placeholder="Wedding Date" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                <input type="text" placeholder="Wedding Location (Pune / Mumbai / Other)">
+                <textarea placeholder="Tell me about your love story..." required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">WedByTush</div>
+        <p class="footer-tagline">Real. Authentic. Love.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/wedbytush.in/" target="_blank">Instagram</a>
+            <a href="https://www.youtube.com/@affinity_films" target="_blank">YouTube</a>
+            <a href="https://www.facebook.com/Wedbytush" target="_blank">Facebook</a>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Tushar Ghule Photography. All rights reserved. Crafted with love in Pune.
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Testimonial Slider
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                dots[i].classList.remove('active');
+            });
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Auto-advance testimonials
+        setInterval(() => {
+            const next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }, 6000);
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
